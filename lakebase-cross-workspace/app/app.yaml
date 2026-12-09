@@ -1,0 +1,5 @@
+command: ["python", "app.py"]
+env:
+  # Lakebase endpoint resource path. Not injected automatically: set it to your project's endpoint.
+  - name: LAKEBASE_ENDPOINT
+    value: "projects/app-db/branches/production/endpoints/primary"

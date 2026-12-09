@@ -1,0 +1,7 @@
+{
+  "network_policy_id": "dev-policy",
+  "egress": {"network_access": {"restriction_mode": "RESTRICTED_ACCESS",
+             "policy_enforcement": {"enforcement_mode": "ENFORCED"},
+             "allowed_databricks_destinations": [{"workspace_ids": [3333333333333333]}]}},
+  "ingress": {"public_access": {"restriction_mode": "FULL_ACCESS"}}
+}
