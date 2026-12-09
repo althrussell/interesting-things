@@ -1,0 +1,18 @@
+{
+  "network_policy_id": "ba-policy",
+  "egress": {"network_access": {"restriction_mode": "FULL_ACCESS", "policy_enforcement": {"enforcement_mode": "ENFORCED"}}},
+  "ingress": {
+    "public_access": {"restriction_mode": "FULL_ACCESS"},
+    "cross_workspace_access": {
+      "restriction_mode": "RESTRICTED_ACCESS",
+      "allow_rules": [
+        {"label": "dev-and-prod-read-ba-lakebase",
+         "origin": {"selected_workspaces": {"workspace_ids": [1111111111111111, 2222222222222222]}},
+         "destination": {"lakebase_runtime": {"all_destinations": true}}},
+        {"label": "prod-mints-lakebase-tokens",
+         "origin": {"selected_workspaces": {"workspace_ids": [2222222222222222]}},
+         "destination": {"workspace_api": {"scopes": ["postgres"]}}}
+      ]
+    }
+  }
+}
