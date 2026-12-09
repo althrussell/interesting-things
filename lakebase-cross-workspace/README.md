@@ -26,9 +26,10 @@ database registered as a Unity Catalog catalog in BA fails from the other worksp
 - **Cross-workspace access (Beta) fixes it for named workspaces.** An allow rule on BA's network policy (source:
   the dev and prod workspace IDs, access type: Lakebase runtime) restored reads in about two minutes, with the IP
   access list still on. Removing prod from the rule blocked it again within a minute.
-- **Lakebase change data feed is the durable path into the lakehouse.** It writes `lb_<table>_history` Delta
-  tables into a landing catalog that only BA can write (through a dedicated service principal). Dev and prod read
-  it with no connection to Lakebase at all.
+- **Two ways to feed dev and prod.** Option A keeps BA write-free: a scheduled job in prod copies from the
+  registered catalog into prod tables (`MERGE` on an `updated_at` watermark). Option B, Lakebase change data feed,
+  writes `lb_<table>_history` Delta tables into a landing catalog that only BA can write (through a dedicated
+  service principal), with full change history and no query load on Lakebase.
 - **Direct Postgres stays private and needs no password.** From serverless compute the Lakebase host resolves to
   a private address. Tokens must come from the owning workspace; a token request from prod returns `NotFound`.
   Prod also needs a BA rule for the `workspace_api` scope `postgres`, or the token request gets a 403.
